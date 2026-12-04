@@ -1,0 +1,37 @@
+
+.signup-card {
+  max-width: 420px;
+}
+
+.signup-card h1 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.signup-subtitle {
+  color: #9ca8bc;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.signup-card .input-box {
+  margin-bottom: 14px;
+}
+
+.signup-card .signin-button {
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 24px 20px;
+  }
+}
+
+.form-message {
+  color: #60a5fa;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+}
