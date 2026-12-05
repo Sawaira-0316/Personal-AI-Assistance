@@ -9,6 +9,7 @@ import Chat from "./pages/chat";
 function App() {
   return (
     <BrowserRouter>
+
       <nav>
         <Link to="/login">Login</Link> {" | "}
         <Link to="/signup">Signup</Link> {" | "}
@@ -23,6 +24,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/chat" element={<Chat />} />
       </Routes>
+
     </BrowserRouter>
   );
 }
