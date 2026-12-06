@@ -61,3 +61,24 @@ def verify_access_token(token: str) -> int:
         raise ValueError("Invalid token: user ID missing")
 
     return int(user_id)
+
+
+
+def create_expired_token(user_id: int) -> str:
+
+    expire = datetime.now(timezone.utc) - timedelta(
+        minutes=5
+    )
+
+    payload = {
+        "sub": str(user_id),
+        "exp": expire
+    }
+
+    token = jwt.encode(
+        payload,
+        settings.SECRET_KEY,
+        algorithm=settings.ALGORITHM
+    )
+
+    return token
