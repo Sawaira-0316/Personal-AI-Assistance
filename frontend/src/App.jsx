@@ -10,12 +10,18 @@ function App() {
   return (
     <BrowserRouter>
 
-      <nav>
-        <Link to="/login">Login</Link> {" | "}
-        <Link to="/signup">Signup</Link> {" | "}
-        <Link to="/dashboard">Dashboard</Link> {" | "}
-        <Link to="/chat">AI Chat</Link>
-      </nav>
+      <nav className="main-navbar">
+  <div className="navbar-logo">
+    AI Assistant
+  </div>
+
+  <div className="nav-links">
+    <Link to="/login">Login</Link>
+    <Link to="/signup">Signup</Link>
+    <Link to="/dashboard">Dashboard</Link>
+    <Link to="/chat">AI Chat</Link>
+  </div>
+</nav>
 
       <Routes>
         <Route path="/" element={<Login />} />
