@@ -81,4 +81,4 @@ def create_expired_token(user_id: int) -> str:
         algorithm=settings.ALGORITHM
     )
 
-    return token
+    return token 
