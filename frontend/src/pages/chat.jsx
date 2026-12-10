@@ -1,13 +1,16 @@
 
 import { useState } from "react";
+import Message from "../components/Message";
 import Sidebar from "../components/Sidebar";
 import "./chat.css";
 
 function Chat() {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSend(e) {
+  async function handleSend(e) {
     e.preventDefault();
 
     if (!message.trim()) return;
@@ -20,8 +23,13 @@ function Chat() {
 
     setMessages((previous) => [...previous, userMessage]);
     setMessage("");
+    setError("");
 
-    // Temporary AI response
+    setIsLoading(true);
+
+    // Temporary AI response delay
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
     const aiMessage = {
       id: Date.now() + 1,
       text: "This is a temporary AI response. Backend integration will come later!",
@@ -29,6 +37,8 @@ function Chat() {
     };
 
     setMessages((previous) => [...previous, aiMessage]);
+
+    setIsLoading(false);
   }
 
   return (
@@ -49,14 +59,17 @@ function Chat() {
             </div>
           ) : (
             messages.map((msg) => (
-              <div
+              <Message
                 key={msg.id}
-                className={`message ${msg.sender}`}
-              >
-                <p>{msg.text}</p>
-              </div>
+                text={msg.text}
+                sender={msg.sender}
+              />
             ))
           )}
+
+          {isLoading && <p>AI is thinking...</p>}
+
+          {error && <p className="chat-error">{error}</p>}
         </section>
 
         <form className="chat-input-area" onSubmit={handleSend}>
@@ -67,8 +80,8 @@ function Chat() {
             onChange={(e) => setMessage(e.target.value)}
           />
 
-          <button type="submit" disabled={!message.trim()}>
-            Send
+          <button type="submit" disabled={!message.trim() || isLoading}>
+            {isLoading ? "Thinking..." : "Send"}
           </button>
         </form>
       </main>

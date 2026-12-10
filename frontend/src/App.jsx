@@ -6,6 +6,8 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import Chat from "./pages/chat";
 
+import "./App.css";
+
 function App() {
   return (
     <BrowserRouter>
