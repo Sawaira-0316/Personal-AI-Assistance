@@ -1,312 +1,426 @@
-# Personal AI Assistant
+# AI Assistant Chatbot
 
-A full-stack application scaffold for an AI assistant. The repository separates a React and Vite frontend from a FastAPI backend. The frontend currently provides login and signup screens, a dashboard, and a chat interface. The backend currently provides user registration, login, a token-protected user profile endpoint, and a database health check.
+A full-stack AI Assistant application built with **React, FastAPI, PostgreSQL, and JWT Authentication**.
 
-> **Project status:** The frontend authentication screens are UI-only, and chat replies are placeholders. The frontend does not yet call the backend API. There is no AI provider integration or persisted conversation history yet. The roadmap below describes possible future work, not existing functionality.
+The project aims to provide a secure and interactive AI chatbot experience with user authentication, protected routes, real-time chat interactions, and AI-powered responses through a separate backend API.
 
-## Contents
+Currently, the application includes user registration, login, JWT-based authentication, protected backend endpoints, and a React chat interface with temporary AI responses.
 
-- [Project structure](#project-structure)
-- [Current functionality](#current-functionality)
-- [Technology stack](#technology-stack)
-- [Getting started](#getting-started)
-- [Configuration](#configuration)
-- [API reference](#api-reference)
-- [Architecture and extension points](#architecture-and-extension-points)
-- [Future roadmap](#future-roadmap)
-- [Development and quality checks](#development-and-quality-checks)
-- [Security considerations](#security-considerations)
+---
 
-## Project structure
+## Project Overview
+
+The AI Assistant Chatbot is being developed as a full-stack portfolio project to demonstrate practical software engineering and AI application development skills.
+
+### Key Features
+
+**Frontend**
+- React-based user interface.
+- React Router for navigation.
+- Reusable React components.
+- User registration and login pages.
+- Dashboard interface.
+- AI chat interface.
+- Message rendering through reusable components.
+- Loading indicators.
+- Error state handling.
+
+**Backend**
+- FastAPI REST API.
+- PostgreSQL database integration.
+- SQLAlchemy ORM.
+- Alembic database migrations.
+- User registration and login.
+- Password hashing using Argon2.
+- JWT access token generation and verification.
+- Protected API endpoints.
+- Active user validation.
+
+**Planned AI Capabilities**
+- Integration with an AI model.
+- Sending user messages to the backend.
+- Receiving AI-generated responses.
+- Proper API error handling.
+- Persistent chat history.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, JavaScript, CSS |
+| Build Tool | Vite |
+| Routing | React Router DOM |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Migrations | Alembic |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| API Testing | Swagger UI |
+| Version Control | Git, GitHub |
+
+---
+
+## Project Architecture
+
+The frontend and backend are maintained separately to keep the application modular and easier to maintain.
 
 ```text
-.
+FinalReactProject/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Message.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   └── sidebar.css
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── login.jsx
+│   │   │   ├── Signup.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── chat.jsx
+│   │   │   └── chat.css
+│   │   │
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── backend/
 │   ├── app/
-│   │   ├── core/             # Settings, database session, and auth dependencies
-│   │   ├── models/           # SQLAlchemy database models
-│   │   ├── routers/          # HTTP endpoints
-│   │   ├── schemas/          # Pydantic request and response schemas
-│   │   ├── services/         # Password and token operations
-│   │   └── main.py           # FastAPI app and router registration
-│   ├── migrations/           # Alembic migration environment and revisions
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   └── security.py
+│   │   │
+│   │   ├── models/
+│   │   │   └── user.py
+│   │   │
+│   │   ├── routers/
+│   │   │   └── auth.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   └── user.py
+│   │   │
+│   │   ├── services/
+│   │   │   └── auth_service.py
+│   │   │
+│   │   └── main.py
+│   │
+│   ├── migrations/
 │   ├── alembic.ini
+│   ├── .env
 │   └── requirements.txt
-└── frontend/
-    ├── public/               # Static public assets
-    ├── src/
-    │   ├── assets/           # Images and bundled assets
-    │   ├── components/       # Shared UI components, including the sidebar
-    │   ├── context/          # Reserved for shared React state
-    │   ├── hooks/            # Reserved for reusable React hooks
-    │   ├── pages/            # Login, signup, dashboard, and chat pages
-    │   ├── services/         # Reserved for API/client integrations
-    │   ├── App.jsx           # Client-side routes
-    │   └── main.jsx          # Frontend entry point
-    ├── package.json
-    └── vite.config.js
+│
+└── README.md
 ```
 
-## Current functionality
+*Note: This is the logical project structure. Additional files and modules may be added as development progresses.*
 
-### Frontend
+---
 
-- React single-page application built with Vite.
-- Client-side routes for login, signup, dashboard, and chat.
-- Shared sidebar and responsive page styling.
-- Local chat UI that displays the submitted message and a fixed placeholder reply.
-- Form-level checks in the login and signup screens; these currently do not authenticate or create accounts through the API.
-
-### Backend
-
-- FastAPI application with automatically generated OpenAPI documentation.
-- User registration with email validation and password hashing.
-- Login that verifies credentials and returns a signed bearer access token.
-- `GET /auth/me` for retrieving the current active user from a valid bearer token.
-- SQLAlchemy user model and an Alembic migration for the users table.
-- Database connectivity endpoint at `GET /health/db`.
-
-## Technology stack
-
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, React DOM, React Router, Vite |
-| Frontend linting | Oxlint |
-| Backend API | Python, FastAPI, Pydantic |
-| Persistence | SQLAlchemy, PostgreSQL driver, Alembic |
-| Authentication | Password hashing, JWT bearer tokens |
-
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- Python 3.10 or later
-- A database supported by the configured SQLAlchemy URL; the example below uses PostgreSQL
+Make sure you have installed:
 
-### 1. Configure and run the backend
+- Python 3.14.4
+- Node.js
+- npm
+- PostgreSQL
+- Visual Studio Code
+- Git
 
-In PowerShell, from the repository root:
+### 1. Clone the Repository
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd FinalReactProject
 ```
 
-Create `backend/.env` with values for your local environment:
+### 2. Frontend Setup
 
-```dotenv
-DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/DATABASE_NAME
-SECRET_KEY=REPLACE_WITH_A_RANDOM_SECRET
-```
+Navigate to the frontend directory:
 
-The database must exist and be reachable before applying migrations. Then, from the `backend/` directory:
-
-```powershell
-alembic upgrade head
-python -m uvicorn app.main:app --reload
-```
-
-The API listens at `http://127.0.0.1:8000` by default. FastAPI's interactive documentation is available at `http://127.0.0.1:8000/docs`; the OpenAPI schema is at `http://127.0.0.1:8000/openapi.json`.
-
-### 2. Run the frontend
-
-Open a second terminal and run:
-
-```powershell
+```bash
 cd frontend
-npm ci
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local address printed by Vite. The frontend currently runs independently from the backend; its forms and chat page do not make API requests.
+Frontend runs at:
 
-### 3. Build and preview the frontend
+```text
+http://localhost:5173
+```
 
-From `frontend/`:
+### 3. Backend Setup
+
+Open a separate terminal and navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
 
 ```powershell
-npm run build
-npm run preview
+python -m venv .venv
 ```
 
-## Configuration
+Activate it:
 
-Backend settings are read from environment variables and `backend/.env`:
-
-| Variable | Required | Default | Purpose |
-| --- | --- | --- | --- |
-| `DATABASE_URL` | Yes | None | SQLAlchemy database connection URL |
-| `SECRET_KEY` | Yes | None | Signs and verifies access tokens |
-| `ALGORITHM` | No | `HS256` | JWT signing algorithm |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | No | `30` | Access-token lifetime in minutes |
-
-Do not commit real credentials or secret keys. Keep local environment files out of version control.
-
-## API reference
-
-All paths below are relative to the backend base URL, `http://127.0.0.1:8000`.
-
-| Method | Path | Authentication | Description |
-| --- | --- | --- | --- |
-| `GET` | `/` | None | Basic API status message |
-| `GET` | `/health/db` | None | Executes a simple database connectivity check |
-| `POST` | `/auth/register` | None | Creates a user; returns the public user fields |
-| `POST` | `/auth/login` | None | Verifies credentials and returns a bearer access token |
-| `GET` | `/auth/me` | Bearer token | Returns the current active user's public profile |
-
-### Register
-
-`POST /auth/register`
-
-```json
-{
-  "full_name": "Ada Lovelace",
-  "email": "ada@example.com",
-  "password": "choose-a-long-password"
-}
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-Successful registration returns HTTP `201` with the user's `id`, `full_name`, `email`, and `is_active` fields. An already-registered email returns HTTP `409`. Passwords must be between 8 and 128 characters; the schema also requires a valid email address and a full name of 2 to 100 characters.
+Install dependencies:
 
-### Login
-
-`POST /auth/login`
-
-```json
-{
-  "email": "ada@example.com",
-  "password": "choose-a-long-password"
-}
+```bash
+pip install -r requirements.txt
 ```
 
-Successful login returns a token response:
+Start the FastAPI server:
 
-```json
-{
-  "access_token": "<signed-token>",
-  "token_type": "bearer"
-}
+```bash
+uvicorn app.main:app --reload
 ```
 
-Invalid credentials return HTTP `401`.
+Backend runs at:
 
-### Current user
+```text
+http://127.0.0.1:8000
+```
 
-`GET /auth/me` requires the token from login in the `Authorization` header:
+### 4. API Documentation
+
+Open Swagger UI:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## Environment Configuration
+
+Create a `.env` file inside the backend directory.
+
+Configure your PostgreSQL connection and JWT settings using the environment variable names expected by the backend configuration.
+
+Example:
+
+```env
+DATABASE_URL=postgresql+psycopg://USERNAME:PASSWORD@localhost:5432/DATABASE_NAME
+
+SECRET_KEY=YOUR_SECRET_KEY
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+```
+
+**Important:**
+- Replace example values with your own configuration.
+- Never commit `.env` to GitHub.
+- Never expose database passwords or JWT secrets.
+- Use a strong, randomly generated secret key.
+
+---
+
+## Backend API Endpoints
+
+The following endpoints have been implemented and tested.
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/` | Backend welcome message | Public |
+| GET | `/health/db` | Database connectivity check | Public |
+| POST | `/auth/register` | Register a new user | Public |
+| POST | `/auth/login` | Authenticate user and receive JWT | Public |
+| GET | `/auth/me` | Retrieve authenticated user information | Protected |
+
+### Authentication Workflow
+
+1. A user submits registration details.
+2. The backend validates the request.
+3. The password is hashed using Argon2.
+4. User information is stored in PostgreSQL.
+5. The user logs in with email and password.
+6. The backend verifies credentials and generates a JWT access token.
+7. Protected endpoints validate the token.
+8. The current user is retrieved from the database.
+
+### Protected Routes
+
+The `/auth/me` endpoint requires a valid JWT access token.
+
+Example authorization header:
 
 ```http
-Authorization: Bearer <signed-token>
+Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-The response contains the same public user fields as registration. The endpoint rejects invalid or expired tokens and inactive or missing users.
+The backend validates:
+- Token signature.
+- Token expiration.
+- User existence.
+- User active status.
 
-## Architecture and extension points
+---
 
-### Backend request flow
+## Frontend Application
 
-The backend is organized so new endpoint groups can follow the existing pattern:
+The React frontend currently includes the following pages:
 
-1. **Router (`app/routers/`)** defines HTTP paths, dependencies, and status codes.
-2. **Schema (`app/schemas/`)** validates incoming data and shapes public responses.
-3. **Service (`app/services/`)** contains reusable business operations, such as password hashing and token creation.
-4. **Model (`app/models/`)** defines persisted database entities.
-5. **Core (`app/core/`)** provides configuration, database sessions, and shared authentication dependencies.
-6. **Migration (`migrations/versions/`)** records database schema changes.
+| Page | Purpose |
+|---|---|
+| Login | User authentication interface |
+| Signup | New user registration |
+| Dashboard | Main application dashboard |
+| AI Chat | Interactive chat interface |
 
-For example, a future conversations feature could add a conversation model and migration, request/response schemas, a conversation service, and a router that checks the current user before listing or changing that user's conversations.
+### Chat Interface
 
-### Frontend organization
+The chat interface currently supports:
 
-- Add page-level screens in `frontend/src/pages/`.
-- Put reusable visual elements in `frontend/src/components/`.
-- Put API calls in `frontend/src/services/` rather than directly in page components.
-- Use `frontend/src/hooks/` for reusable stateful behavior and `frontend/src/context/` for genuinely shared application state.
-- Keep API response and loading/error handling explicit as API integration is introduced.
+- User message input.
+- Message submission.
+- Reusable Message component.
+- User and AI message rendering.
+- Loading indicator.
+- Basic error state structure.
+- Temporary simulated AI response.
 
-### Connecting the frontend to the backend
+The current AI response is mocked using a temporary delay. Actual AI model integration is planned for a later development phase.
 
-When API integration is implemented, a useful next step is a shared API client configured with a frontend environment variable such as `VITE_API_BASE_URL`. Login and signup pages can then call the authentication endpoints, and the client can attach the bearer token to protected requests. The current repository does not yet implement this client, token storage, CORS configuration, or frontend authentication state.
+---
 
-## Future roadmap
+## Development Roadmap
 
-These are ideas for evolving the project. They are not implemented unless they are listed under [Current functionality](#current-functionality).
+The project is being developed in five phases.
 
-### 1. Connect the existing UI to authentication
+### Phase 1: Frontend Foundation
 
-- Add a frontend API client and configurable backend URL.
-- Connect signup and login forms to `/auth/register` and `/auth/login`.
-- Show server-side validation and authentication errors in the UI.
-- Define a deliberate token lifecycle and storage strategy before protecting routes.
-- Load the user profile from `/auth/me` and handle expired sessions.
-- Add logout behavior and route guards where needed.
+- [x] Project structure.
+- [x] React Router setup.
+- [x] Reusable components.
+- [x] Navbar and layout.
 
-### 2. Add persistent conversations
+### Phase 2: Authentication
 
-- Create conversation and message database models, with ownership linked to a user.
-- Add and apply an Alembic migration for each schema change.
-- Provide endpoints to create, list, rename, retrieve, and delete conversations.
-- Add pagination and ordering for conversation history.
-- Persist user and assistant messages with timestamps and any required model metadata.
-- Enforce ownership checks so users can only access their own conversations.
+- [x] Signup page.
+- [x] Login page.
+- [x] JWT authentication implementation.
+- [x] Protected routes.
 
-### 3. Integrate an AI provider
+### Phase 3: AI Chat Interface
 
-- Define a provider/service boundary so the application can change providers without coupling the UI to a vendor SDK.
-- Keep provider credentials on the backend, never in frontend code.
-- Add configurable model selection, request timeouts, and clear handling for provider errors and rate limits.
-- Consider streaming responses for a more interactive chat experience.
-- Track usage and establish limits before enabling costly model calls.
+- [x] Basic chat layout.
+- [x] Reusable message component.
+- [x] Message input and send functionality.
+- [x] Loading state.
+- [ ] Error handling verification.
+- [ ] Chat interface final testing.
 
-### 4. Improve account and session features
+### Phase 4: Backend Integration
 
-- Add password reset and email verification workflows.
-- Add refresh-token or session revocation support if the product needs long-lived sessions.
-- Add account profile updates and account deletion.
-- Consider roles or permissions only when product requirements call for them.
-- Add login throttling and abuse protection.
+- [ ] Connect React frontend with FastAPI.
+- [ ] Send user messages to backend.
+- [ ] Receive AI-generated responses.
+- [ ] Handle API errors.
+- [ ] Integrate actual AI model.
 
-### 5. Expand the assistant experience
+### Phase 5: Professional Finish
 
-- Add conversation search, pinning, and deletion controls.
-- Add assistant response controls such as retry, copy, and feedback.
-- Consider file uploads or document search with explicit file size, type, and retention policies.
-- Add preferences such as theme, response style, and model selection.
-- Make the interface accessible and responsive across keyboard, screen reader, and mobile use.
+- [ ] Responsive design refinement.
+- [ ] Frontend and backend testing.
+- [ ] Production build.
+- [ ] Deployment.
 
-### 6. Prepare for production
+---
 
-- Add automated backend and frontend tests, including authentication and authorization cases.
-- Add structured logging, request IDs, and health/readiness checks without exposing secrets or internal errors.
-- Configure production CORS origins, HTTPS, secure cookie/token policy, and secret management.
-- Add deployment configuration, database backup/restore procedures, and migration practices.
-- Add CI checks for linting, tests, and frontend production builds.
+## Current Development Status
 
-## Development and quality checks
+**Completed**
+- React frontend foundation.
+- FastAPI backend foundation.
+- PostgreSQL database connection.
+- User registration and login.
+- JWT token generation and validation.
+- Protected `/auth/me` endpoint.
+- Basic AI chat interface.
+- Reusable message component.
+- Simulated loading behavior.
 
-Run the frontend linter from `frontend/`:
+**In Progress**
+- Chat error handling.
+- Chat interface testing.
+
+**Upcoming**
+- Frontend and backend integration.
+- Actual AI model integration.
+- Persistent chat history.
+- Production deployment.
+
+---
+
+## Security Considerations
+
+- Passwords are hashed before database storage.
+- JWT tokens are verified on protected endpoints.
+- Inactive users cannot access protected resources.
+- Sensitive configuration values are stored in environment variables.
+- Database credentials and secret keys should never be committed to version control.
+
+---
+
+## Running Both Applications
+
+For local development, run the frontend and backend in separate terminals.
+
+**Terminal 1 — Frontend**
 
 ```powershell
-npm run lint
+cd E:\FinalReactProject\frontend
+npm run dev
 ```
 
-Create a production frontend bundle:
+**Terminal 2 — Backend**
 
 ```powershell
-npm run build
+cd E:\FinalReactProject\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
 ```
 
-Backend test tooling and a test suite are not currently defined in the repository. Add them alongside future backend behavior, especially before changing authentication, authorization, or data access.
+---
 
-## Security considerations
+## Project Goal
 
-- Never commit `backend/.env`, database credentials, signing keys, or provider API keys.
-- Use a unique, high-entropy `SECRET_KEY` in each deployed environment and rotate it according to your operational policy.
-- Require HTTPS in production and protect bearer tokens as credentials.
-- Keep passwords hashed; never log or return plaintext passwords or password hashes.
-- Validate ownership and authorization on every user-specific resource, not just at the frontend.
-- Avoid returning raw database, token, or provider errors to public clients.
-- Configure CORS with explicit trusted frontend origins when the browser begins calling the API.
-- Review dependency updates and run tests before deploying changes.
+The goal of this project is to build a complete, secure, and production-oriented AI Assistant application using modern full-stack development practices.
+
+It also serves as a practical portfolio project demonstrating React development, REST API design, database integration, authentication, and future AI-powered application development.
+
+---
+
+## Author
+
+**Sawaira Asghar**
+
+AI Engineer | Agentic AI, RAG & Multi-Agent Systems | Python | FastAPI | LangChain | LangGraph
+
