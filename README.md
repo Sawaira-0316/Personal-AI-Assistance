@@ -15,16 +15,18 @@ The AI Assistant Chatbot is being developed as a full-stack portfolio project to
 
 
 
+
 ## Application Screenshots
 
 ### Login Page
-![Login Page](screenshots/login.png)
+![Login Page](https://raw.githubusercontent.com/Sawaira-0316/Personal-AI-Assistance/main/screenshots/login.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/Sawaira-0316/Personal-AI-Assistance/main/screenshots/dashboard.png)
 
 ### AI Chat Interface
-![AI Chat Interface](screenshots/chat.png)
+![AI Chat Interface](https://raw.githubusercontent.com/Sawaira-0316/Personal-AI-Assistance/main/screenshots/chat.png)
+
 
 
 ### Key Features
