@@ -11,6 +11,19 @@ Currently, the application includes user registration, login, JWT-based authenti
 ## Project Overview
 
 The AI Assistant Chatbot is being developed as a full-stack portfolio project to demonstrate practical software engineering and AI application development skills.
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Signup Page
+![Signup Page](screenshots/signup.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### AI Chat Interface
+![AI Chat Interface](screenshots/chat.png)
 
 ### Key Features
 
