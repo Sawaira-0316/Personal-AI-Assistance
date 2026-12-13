@@ -24,21 +24,26 @@ function Chat() {
     setMessages((previous) => [...previous, userMessage]);
     setMessage("");
     setError("");
-
     setIsLoading(true);
 
-    // Temporary AI response delay
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      // Temporary AI response delay
+      await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    const aiMessage = {
-      id: Date.now() + 1,
-      text: "This is a temporary AI response. Backend integration will come later!",
-      sender: "ai",
-    };
+      const aiMessage = {
+        id: Date.now() + 1,
+        text: "This is a temporary AI response. Backend integration will come later!",
+        sender: "ai",
+      };
 
-    setMessages((previous) => [...previous, aiMessage]);
+      setMessages((previous) => [...previous, aiMessage]);
 
-    setIsLoading(false);
+    } catch {
+      setError("Something went wrong. Please try again.");
+
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
